@@ -36,6 +36,7 @@ body {
 }
 body.sheet-open { overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+[hidden] { display: none !important; }             /* 「看视频」确认视频文件在之后才显示(见脚本) */
 main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
 /* ---- 顶栏:章节 + 生词、金句 ---- */
@@ -220,7 +221,7 @@ body.nomedia .bar, body.nomedia .opts .hint { display: none; }
 <h1>参议员沃伦三问黄仁勋</h1>
 <div class="actions">
 <button class="btn pri" id="start">▶ 从头听</button>
-<button class="btn" id="watch">看视频</button>
+<button class="btn" id="watch" hidden>看视频</button>
 </div>
 <p class="meta"><span>时长 6:09</span><span>76 句</span><span>语速约 154 词/分</span><span>13 个生词</span></p>
 <section class="sect" id="look"><h2 class="sec-t">看点</h2><div class="look"><ol><li><i>1</i><span>芯片走私,司法部问询过你吗?</span></li><li><i>2</i><span>特朗普说没问题,谁在说真话?</span></li><li><i>3</i><span>阿里巴巴是客户,你还高兴?</span></li></ol><p>收尾提问 · 共三问</p></div></section>
@@ -527,9 +528,9 @@ body.nomedia .bar, body.nomedia .opts .hint { display: none; }
 
   // ---- 打开页面 ----
   if (!has) document.body.classList.add('nomedia');
+  // 「看视频」先藏着,确认视频文件在才拿出来(发布到网上的版本只带了音频;直接双击打开网页也拿不到视频):线上不会先闪一下再消失
   const watch = $('#watch');
-  if (watch) fetch(D.video, { method: 'HEAD' }).then(r => { if (!r.ok) watch.remove(); }, () => watch.remove());
-  // ↑「看视频」:这个文件夹里没有视频文件(发布到网上的版本只带了音频;直接双击打开网页也算)就把按钮收起来
+  if (watch) fetch(D.video, { method: 'HEAD' }).then(r => { watch.hidden = !r.ok; }, () => watch.remove());
   const h = location.hash.match(/^#s-(.+)$/);      // 链接后面带 #s-编号(如 #s-51):直接定位到那一句;带 #vocab / #quotes:直接打开生词本、金句
   const i0 = h ? rows.findIndex(r => r.id === 's-' + h[1]) : -1;
   if (i0 >= 0) {
