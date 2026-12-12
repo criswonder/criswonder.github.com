@@ -198,26 +198,46 @@ body.nomedia .bar, body.nomedia .opts .hint { display: none; }
 .vl .x { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; font-size: 14px; }
 
 /* ---- 片单 ---- */
-.idx .card { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.idx .sum { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.idx .q {
+  width: 100%; height: 40px; margin-top: 16px; padding: 0 14px; border: 1px solid var(--line); border-radius: 20px;
+  background: var(--soft); color: var(--fg); font: inherit; font-size: 15px; outline: none;
+}
+.idx .q:focus { border-color: var(--acc); }
+.idx .grp { margin-top: 24px; }
+.idx .grp h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; font-size: 15px; font-weight: 700; }
+.idx .grp h2 span { color: var(--muted); font-size: 12px; font-weight: 400; }
+.idx .card { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .idx .card:first-of-type { border-top: 0; }
 .idx .main { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
-.idx .main b { display: block; font-size: 18px; line-height: 1.4; }
+.idx .main b { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 17px; line-height: 1.4; }
+.idx .main time { flex: none; color: var(--muted); font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .idx .main span { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
 .idx .main em { display: block; margin-top: 6px; color: var(--m2); font-size: 14px; font-style: normal; text-wrap: pretty; }
-.idx .wl {
-  flex: none; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--acc-soft); color: var(--acc);
-  font-size: 13px; font-weight: 700; line-height: 30px; text-decoration: none; white-space: nowrap;
+.idx .card.todo .main b { color: var(--m2); font-weight: 600; }
+.idx .acts { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.idx .pill {
+  height: 28px; padding: 0 11px; border-radius: 14px; background: var(--acc-soft); color: var(--acc);
+  font-size: 13px; font-weight: 700; line-height: 28px; text-decoration: none; white-space: nowrap;
 }
+.idx .pill.off { background: var(--soft); color: var(--muted); font-weight: 600; }
 </style>
 </head>
 <body class="idx">
 <main>
-<p class="kicker">竖屏短片 · 逐句精听</p>
+<p class="kicker">短片 · 逐句精听</p>
 <h1>片单</h1>
-<h2 class="sec-t">美国参议院银行委员会听证会</h2>
-<div class="card"><a class="main" href="2_54_51_to_3_02_42_%E7%B2%BE%E5%90%AC.html"><b>参议员三连问黄仁勋</b><span>8:03 · 142 句</span><em>Blackwell 芯片为何出现在中国?</em></a><a class="wl" href="2_54_51_to_3_02_42_%E7%B2%BE%E5%90%AC.html#vocab">生词 19</a></div>
-<div class="card"><a class="main" href="3_02_43_to_3_08_40_%E7%B2%BE%E5%90%AC.html"><b>参议员沃伦三问黄仁勋</b><span>6:09 · 76 句</span><em>芯片走私,司法部问询过你吗?</em></a><a class="wl" href="3_02_43_to_3_08_40_%E7%B2%BE%E5%90%AC.html#vocab">生词 13</a></div>
-<div class="card"><a class="main" href="%E5%8F%82%E8%AE%AE%E5%91%98%E5%A4%B8%E8%8B%B1%E4%BC%9F%E8%BE%BE_%E7%B2%BE%E5%90%AC.html"><b>参议员夸英伟达</b><span>1:52 · 34 句</span><em>两党 7 位参议员,夸了 8 句</em></a><a class="wl" href="%E5%8F%82%E8%AE%AE%E5%91%98%E5%A4%B8%E8%8B%B1%E4%BC%9F%E8%BE%BE_%E7%B2%BE%E5%90%AC.html#vocab">生词 13</a></div>
+<p class="sum">共 4 条片段，3 条有精听页</p>
+
+<section class="grp"><h2>黄仁勋 · 参议院听证会<span>3 条</span></h2>
+<div class="card" data-q="参议员夸英伟达 黄仁勋 · 参议院听证会 两党 7 位参议员,夸了 8 句"><a class="main" href="%E5%8F%82%E8%AE%AE%E5%91%98%E5%A4%B8%E8%8B%B1%E4%BC%9F%E8%BE%BE_%E7%B2%BE%E5%90%AC.html"><b>参议员夸英伟达<time>12-10</time></b><em>两党 7 位参议员，夸了 8 句</em><span>1:52 · 34 句 · 13 个生词</span></a><div class="acts"><a class="pill" href="%E5%8F%82%E8%AE%AE%E5%91%98%E5%A4%B8%E8%8B%B1%E4%BC%9F%E8%BE%BE_%E7%B2%BE%E5%90%AC.html#vocab">生词 13</a></div></div>
+<div class="card" data-q="参议员沃伦三问黄仁勋 黄仁勋 · 参议院听证会 芯片走私,司法部问询过你吗?"><a class="main" href="3_02_43_to_3_08_40_%E7%B2%BE%E5%90%AC.html"><b>参议员沃伦三问黄仁勋<time>12-07</time></b><em>芯片走私，司法部问询过你吗？</em><span>6:09 · 76 句 · 13 个生词</span></a><div class="acts"><a class="pill" href="3_02_43_to_3_08_40_%E7%B2%BE%E5%90%AC.html#vocab">生词 13</a></div></div>
+<div class="card" data-q="参议员三连问黄仁勋 黄仁勋 · 参议院听证会 blackwell 芯片为何出现在中国?"><a class="main" href="2_54_51_to_3_02_42_%E7%B2%BE%E5%90%AC.html"><b>参议员三连问黄仁勋<time>12-06</time></b><em>Blackwell 芯片为何出现在中国？</em><span>8:03 · 142 句 · 19 个生词</span></a><div class="acts"><a class="pill" href="2_54_51_to_3_02_42_%E7%B2%BE%E5%90%AC.html#vocab">生词 19</a></div></div>
+</section>
+<section class="grp"><h2>Lex Fridman Podcast · DHH<span>1 条</span></h2>
+<div class="card todo" data-q="dhh 聊可颂 lex fridman podcast · dhh lex fridman #501"><div class="main"><b>DHH 聊可颂<time>12-01</time></b><em>Lex Fridman #501</em><span>2:07</span></div><div class="acts"><span class="pill off">精听页待做</span></div></div>
+</section>
 </main>
+
 </body>
 </html>
