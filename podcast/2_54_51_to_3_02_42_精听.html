@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<title>参议员三连问黄仁勋 · 精听</title>
+<style>
+/* 精听页的样式。生成.py 把它原样写进每个网页。
+   颜色、字体都写在 :root 里;深色模式只换这几个变量,别处不写死颜色。 */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #1f2329; --m2: #4e5969; --muted: #6b7686; --line: #e9ebf0; --soft: #f5f6f8;
+  --acc: #2b63e8; --on-acc: #fff; --acc-soft: #eef3ff;
+  --bar: rgba(255, 255, 255, .9); --mask: rgba(0, 0, 0, .4);
+  --star: #c96a00; --knob: #fff; --off: #c9ced8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --fg: #e6e7eb; --m2: #c0c4cf; --muted: #8b90a0; --line: #2a2b31; --soft: #1d1e22;
+    --acc: #6c94ff; --on-acc: #0d1220; --acc-soft: #1a2440;
+    --bar: rgba(24, 24, 27, .9); --mask: rgba(0, 0, 0, .6);
+    --star: #f5b545; --knob: #e6e7eb; --off: #4a4c56;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+/* 顶栏的章节链接是一下跳过去(页面很长,慢慢滚要等);跟着播放滚动的那一下是平滑的,写在脚本里 */
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Noto Sans", "Microsoft YaHei", sans-serif;
+  font-size: 16px; line-height: 1.6; padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust: 100%;
+}
+body.sheet-open { overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+/* ---- 顶栏:章节 + 生词、金句 ---- */
+.top {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+  height: 52px; padding: 0 max(8px, calc((100vw - 720px) / 2 + 8px)) 0 max(12px, calc((100vw - 720px) / 2 + 12px));
+  background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.chips { display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--soft); color: var(--m2);
+  font-size: 13px; line-height: 32px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s;
+}
+.chip.on { background: var(--acc-soft); color: var(--acc); font-weight: 700; }
+.tools { display: flex; gap: 4px; flex: none; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--line); }
+.tool {
+  flex: none; height: 32px; padding: 0 11px; border-radius: 16px; background: var(--acc-soft); color: var(--acc);
+  font-size: 13px; font-weight: 700; line-height: 32px; white-space: nowrap;
+}
+
+/* ---- 开头 ---- */
+.back { display: inline-block; margin: 16px 0 16px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.kicker { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+h1 { margin: 0 0 14px; font-size: 26px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 20px;
+  background: var(--soft); color: var(--fg); font-size: 15px; font-weight: 600;
+}
+.btn.pri { background: var(--acc); color: var(--on-acc); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---- 看点 ---- */
+.sect { margin-top: 26px; scroll-margin-top: 62px; }
+.sec-t { margin: 0 0 10px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+.look { padding: 14px 16px; border-radius: 14px; background: var(--soft); }
+.look ol { margin: 0; padding: 0; list-style: none; }
+.look li { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; line-height: 1.55; }
+.look li i {
+  flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--acc); color: var(--on-acc);
+  font-size: 12px; font-style: normal; font-weight: 700; line-height: 20px; text-align: center;
+}
+.look p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+/* ---- 逐句 ---- */
+.opts { display: flex; align-items: center; gap: 10px; margin: 26px 0 4px; color: var(--muted); font-size: 13px; }
+.opts .hint { min-width: 0; text-wrap: pretty; }
+.sw {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 8px; border-radius: 15px;
+  background: var(--soft); color: var(--m2); font-size: 13px; font-weight: 600;
+}
+.sw i { position: relative; width: 30px; height: 18px; border-radius: 9px; background: var(--off); transition: background .2s; }
+.sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--knob); transition: left .2s; }
+.sw.on i { background: var(--acc); }
+.sw.on i::after { left: 14px; }
+
+.chap { scroll-margin-top: 62px; }
+.chap h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 34px 0 12px; font-size: 20px; line-height: 1.35; font-weight: 700; }
+.chap h2 .k { flex: none; padding: 3px 8px; border-radius: 6px; background: var(--acc-soft); color: var(--acc); font-size: 12px; font-weight: 700; }
+.qcard {
+  margin-bottom: 4px; padding: 12px 14px; border-left: 3px solid var(--acc); border-radius: 0 12px 12px 0;
+  background: var(--soft); color: var(--m2); font-size: 15px; line-height: 1.7;
+}
+.spk { display: flex; align-items: center; gap: 7px; margin: 22px 0 4px; color: var(--sc); font-size: 13px; font-weight: 700; }
+.spk i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--sc); }
+@media (prefers-color-scheme: dark) { .spk { color: var(--scd); } .spk i { background: var(--scd); } }
+
+.row {
+  display: grid; grid-template-columns: 38px 1fr; column-gap: 8px; padding: 6px 8px 6px 0; border-radius: 10px;
+  cursor: pointer; transition: background .15s; scroll-margin-top: 62px;
+}
+@media (hover: hover) { .row:hover { background: var(--soft); } .row.on:hover { background: var(--acc-soft); } }
+.row .t { color: var(--muted); font-size: 12px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.row .en { margin: 0; font-size: 17px; line-height: 26px; text-wrap: pretty; }
+.row .cn { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 21px; text-wrap: pretty; }
+.row:focus { outline: none; }                       /* 用链接定位到某一句时,浏览器会把焦点放到它身上:不画框 */
+body.kb .row:focus { outline: 2px solid var(--acc); outline-offset: -2px; }   /* 用键盘(Tab)移到哪句,哪句才有框 */
+.row.on { background: var(--acc-soft); }
+.row.on .t { color: var(--acc); font-weight: 700; }
+.row.q .en { font-weight: 600; }
+.row.q .en::before { content: "★"; margin-right: 6px; color: var(--star); font-size: 12px; vertical-align: 2px; }
+.row.itj .en { color: var(--m2); font-size: 15px; }
+body.nocn .cn { display: none; }
+
+.w { font: inherit; color: var(--acc); border-bottom: 1.5px dotted currentColor; }
+
+.foot { margin: 40px 0 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+/* ---- 底部播放条 ---- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(56px + env(safe-area-inset-bottom));
+  padding: 0 12px env(safe-area-inset-bottom); background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid var(--line);
+}
+.bar .in { display: flex; align-items: center; gap: 10px; max-width: 720px; height: 56px; margin: 0 auto; }
+.track { position: absolute; left: 0; right: 0; top: -10px; height: 14px; cursor: pointer; }
+.track i { display: block; height: 2px; margin-top: 5px; background: var(--line); }
+.track b { position: absolute; left: 0; top: 5px; height: 2px; width: 0; background: var(--acc); }
+.pp {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: var(--on-acc);
+}
+.pp::before { content: ""; margin-left: 3px; border: 8px solid transparent; border-width: 8px 0 8px 13px; border-left-color: currentColor; }
+.pp.on::before { width: 4px; height: 16px; margin-left: -4px; border: 0; border-radius: 1px; background: currentColor; box-shadow: 8px 0 currentColor; }
+.now {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--m2); font-size: 13px;
+}
+.now::before { content: "⌖ "; color: var(--acc); font-weight: 700; visibility: hidden; }
+body.nofollow .now::before { visibility: visible; }
+.bb {
+  flex: none; height: 30px; padding: 0 10px; border-radius: 15px; background: var(--soft); color: var(--m2);
+  font-size: 13px; font-weight: 600; line-height: 30px; font-variant-numeric: tabular-nums;
+}
+.bb.on { background: var(--acc-soft); color: var(--acc); }
+body.nomedia .bar, body.nomedia .opts .hint { display: none; }
+
+/* ---- 底部面板:生词、金句 ---- */
+.mask { position: fixed; inset: 0; z-index: 40; background: var(--mask); opacity: 0; pointer-events: none; transition: opacity .22s; }
+.sheet {
+  position: fixed; left: 50%; bottom: 0; z-index: 41; width: 100%; max-width: 720px; max-height: 84vh; max-height: 84dvh;
+  overflow: auto; -webkit-overflow-scrolling: touch; padding: 6px 16px calc(20px + env(safe-area-inset-bottom));
+  background: var(--bg); border-radius: 16px 16px 0 0; transform: translate(-50%, 103%); transition: transform .26s cubic-bezier(.2, .8, .2, 1);
+}
+.sheet-open .mask { opacity: 1; pointer-events: auto; }
+.sheet-open .sheet { transform: translate(-50%, 0); }
+.sh {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0 8px; background: var(--bg);
+}
+.sh::before { content: ""; position: absolute; top: 0; left: 50%; width: 36px; height: 4px; border-radius: 2px; background: var(--line); transform: translateX(-50%); }
+.sh b { font-size: 16px; }
+.x { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); color: var(--m2); font-size: 14px; }
+
+.vc { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.vc:first-of-type { border-top: 0; }
+.vh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+.vh b { font-size: 19px; }
+.ipa { color: var(--muted); font-size: 14px; }
+.pos { padding: 1px 7px; border-radius: 5px; background: var(--acc-soft); color: var(--acc); font-size: 12px; font-weight: 700; }
+.def { margin-top: 6px; font-size: 16px; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.edef { margin-top: 2px; color: var(--m2); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.q { display: block; width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--soft); cursor: pointer; }
+.q .en { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.q .go { margin-right: 6px; color: var(--acc); font-size: 12px; font-weight: 700; }
+.q .cn { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.qen { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.qcn { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.qa { display: flex; gap: 8px; margin-top: 10px; }
+.qab {
+  height: 30px; padding: 0 12px; border-radius: 15px; background: var(--acc-soft); color: var(--acc);
+  font-size: 13px; font-weight: 700; line-height: 30px;
+}
+
+/* ---- 看视频(竖屏) ---- */
+.vl { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0, 0, 0, .95); }
+.vl.on { display: flex; }
+.vl video { max-width: 100vw; max-height: 88vh; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
+.vl .x { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 14px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; font-size: 14px; }
+
+/* ---- 片单 ---- */
+.idx .card { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.idx .card:first-of-type { border-top: 0; }
+.idx .main { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+.idx .main b { display: block; font-size: 18px; line-height: 1.4; }
+.idx .main span { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.idx .main em { display: block; margin-top: 6px; color: var(--m2); font-size: 14px; font-style: normal; text-wrap: pretty; }
+.idx .wl {
+  flex: none; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--acc-soft); color: var(--acc);
+  font-size: 13px; font-weight: 700; line-height: 30px; text-decoration: none; white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<header class="top">
+<nav class="chips"><a class="chip" href="#look" data-sec="look">看点</a><a class="chip" href="#c0" data-sec="c0">三连问 · 黄仁勋</a><a class="chip" href="#c1" data-sec="c1">第一问 · Blackwell 芯片</a><a class="chip" href="#c2" data-sec="c2">第二问 · 新加坡营收</a><a class="chip" href="#c3" data-sec="c3">第三问 · Alice Wong 求职</a></nav>
+<div class="tools"><button class="tool" id="vocabBtn">生词 19</button><button class="tool" id="quoteBtn">金句 4</button></div>
+</header>
+<main>
+<a class="back" href="index.html">‹ 片单</a>
+<p class="kicker">美国参议院银行委员会听证会</p>
+<h1>参议员三连问黄仁勋</h1>
+<div class="actions">
+<button class="btn pri" id="start">▶ 从头听</button>
+<button class="btn" id="watch">看视频</button>
+</div>
+<p class="meta"><span>时长 8:03</span><span>142 句</span><span>语速约 183 词/分</span><span>19 个生词</span></p>
+<section class="sect" id="look"><h2 class="sec-t">看点</h2><div class="look"><ol><li><i>1</i><span>Blackwell 芯片为何出现在中国?</span></li><li><i>2</i><span>新加坡营收两年涨十倍,客户是谁?</span></li><li><i>3</i><span>有过私生活纠葛的客户来求职?</span></li></ol><p>快问快答 · 共三问</p></div></section>
+<div class="opts"><button class="sw on" id="cn"><i></i>译文</button><span class="hint">点一句听一句 · 点蓝色生词看释义</span></div>
+<section class="chap" id="c0"><h2><span class="k">开场</span>三连问 · 黄仁勋</h2>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-1" role="button" tabindex="0"><span class="t">0:03</span><div class="tx"><p class="en">…I'm delighted to consider it.</p><p class="cn">……我很乐意考虑。</p></div></div>
+<div class="row" id="s-2" role="button" tabindex="0"><span class="t">0:04</span><div class="tx"><p class="en">I'm delighted to partner with you to make sure that</p><p class="cn">我也很乐意与你合作，确保</p></div></div>
+<div class="row" id="s-3" role="button" tabindex="0"><span class="t">0:05</span><div class="tx"><p class="en">data centers and communities are welcome and helpful to communities.</p><p class="cn">数据中心和社区受到欢迎、对社区有益。</p></div></div>
+<div class="row" id="s-4" role="button" tabindex="0"><span class="t">0:09</span><div class="tx"><p class="en">I would be very delighted to partner with you, sir. Thank you.</p><p class="cn">我非常乐意与你合作，先生。谢谢。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>主席</div>
+<div class="row" id="s-5" role="button" tabindex="0"><span class="t">0:12</span><div class="tx"><p class="en">Senator McCormick, <button class="w" data-v="0" title="the floor is yours">the floor is yours</button>.</p><p class="cn">主席：麦考密克参议员，请你提问。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-6" role="button" tabindex="0"><span class="t">0:14</span><div class="tx"><p class="en">Hey, Mr. Huang — thank you for being here.</p><p class="cn">你好，黄先生，谢谢你到场。</p></div></div>
+<div class="row" id="s-7" role="button" tabindex="0"><span class="t">0:15</span><div class="tx"><p class="en">We're at the point in the hearing where everything's been said —</p><p class="cn">听证会已经到了这个阶段：该说的都说过了——</p></div></div>
+<div class="row" id="s-8" role="button" tabindex="0"><span class="t">0:18</span><div class="tx"><p class="en">it just hasn't been said by everybody.</p><p class="cn">只是还没被每个人都说一遍。</p></div></div>
+<div class="row" id="s-9" role="button" tabindex="0"><span class="t">0:19</span><div class="tx"><p class="en">So I'm going to try to focus on three very specific issues,</p><p class="cn">所以我想试着聚焦三个非常具体的问题，</p></div></div>
+<div class="row" id="s-10" role="button" tabindex="0"><span class="t">0:23</span><div class="tx"><p class="en">we'll do a <button class="w" data-v="1" title="lightning round">lightning round</button>, so please be very brief in your answers.</p><p class="cn">来一轮快问快答，所以请你的回答尽量简短。</p></div></div>
+</section>
+<section class="chap" id="c1"><h2><span class="k">1/3</span>第一问 · Blackwell 芯片</h2>
+<div class="qcard">你保证过 Blackwell 芯片<br>不会落到中国人手里。<br>可上海、深圳都出现了——<br>你当时为什么那么自信?</div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-12" role="button" tabindex="0"><span class="t">0:29</span><div class="tx"><p class="en">First is the Blackwell chips.</p><p class="cn">第一，是 Blackwell 芯片。</p></div></div>
+<div class="row" id="s-13" role="button" tabindex="0"><span class="t">0:30</span><div class="tx"><p class="en">You came before the Banking Committee — a number of us were there.</p><p class="cn">你之前来过银行委员会——我们不少人在场。</p></div></div>
+<div class="row" id="s-14" role="button" tabindex="0"><span class="t">0:33</span><div class="tx"><p class="en">You were very <button class="w" data-v="2" title="be dismissive of">dismissive of</button> our concerns about export controls,</p><p class="cn">你当时对我们关于出口管制的担忧很不以为然，</p></div></div>
+<div class="row" id="s-15" role="button" tabindex="0"><span class="t">0:37</span><div class="tx"><p class="en">but the one area where we seemed to have agreement was your <button class="w" data-v="3" title="assurance">assurances</button> to us</p><p class="cn">但我们唯一好像达成一致的是：你向我们保证过，</p></div></div>
+<div class="row" id="s-16" role="button" tabindex="0"><span class="t">0:42</span><div class="tx"><p class="en">that the Blackwell chips would not be in the hands of the Chinese.</p><p class="cn">Blackwell 芯片不会落到中国人手里。</p></div></div>
+<div class="row" id="s-17" role="button" tabindex="0"><span class="t">0:44</span><div class="tx"><p class="en">You did not support that.</p><p class="cn">你并不支持这一点。</p></div></div>
+<div class="row" id="s-18" role="button" tabindex="0"><span class="t">0:46</span><div class="tx"><p class="en">And you were very confident that there was not a path for that happening.</p><p class="cn">而且你非常自信，这种事没有发生的路径。</p></div></div>
+<div class="row" id="s-19" role="button" tabindex="0"><span class="t">0:51</span><div class="tx"><p class="en">Now, recent reporting: Bloomberg has identified</p><p class="cn">现在，最新的报道：彭博发现，</p></div></div>
+<div class="row" id="s-20a" role="button" tabindex="0"><span class="t">0:54</span><div class="tx"><p class="en">72 of Nvidia's Blackwell chips</p><p class="cn">英伟达的 72 颗 Blackwell 芯片，</p></div></div>
+<div class="row" id="s-20b" role="button" tabindex="0"><span class="t">0:56</span><div class="tx"><p class="en">at a Shanghai data center linked to Alice Wong,</p><p class="cn">出现在上海的一个数据中心，与 Alice Wong 有关联，</p></div></div>
+<div class="row" id="s-21" role="button" tabindex="0"><span class="t">1:00</span><div class="tx"><p class="en">shipped to Malaysia first.</p><p class="cn">先被运到了马来西亚。</p></div></div>
+<div class="row" id="s-22" role="button" tabindex="0"><span class="t">1:01</span><div class="tx"><p class="en">Federal prosecutors <button class="w" data-v="4" title="allege">alleged</button> that 58 Blackwell-equipped servers</p><p class="cn">联邦检察官指控，有 58 台装配 Blackwell 的服务器</p></div></div>
+<div class="row" id="s-23" role="button" tabindex="0"><span class="t">1:05</span><div class="tx"><p class="en">were ultimately shipped to two Chinese entities.</p><p class="cn">最终被运给了两家中国实体。</p></div></div>
+<div class="row" id="s-24" role="button" tabindex="0"><span class="t">1:07</span><div class="tx"><p class="en">The Washington Post reported that Blackwells were available for sale in Shenzhen.</p><p class="cn">《华盛顿邮报》报道，深圳市面上能买到 Blackwell。</p></div></div>
+<div class="row" id="s-25" role="button" tabindex="0"><span class="t">1:13</span><div class="tx"><p class="en">So — why were you so confident at the time?</p><p class="cn">那么，你当时为什么那么自信？</p></div></div>
+<div class="row" id="s-26" role="button" tabindex="0"><span class="t">1:15</span><div class="tx"><p class="en">This wasn't a couple of years ago, when you had this <button class="w" data-v="5" title="epiphany">epiphany</button> on export controls. This was six months ago.</p><p class="cn">这可不是几年前你对出口管制『顿悟』的时候——这只是六个月前。</p></div></div>
+<div class="row" id="s-27" role="button" tabindex="0"><span class="t">1:20</span><div class="tx"><p class="en">Why were you so confident then?</p><p class="cn">那时候，你为什么那么自信？</p></div></div>
+<div class="row" id="s-28" role="button" tabindex="0"><span class="t">1:22</span><div class="tx"><p class="en">And now that we're seeing this, what reflections do you have?</p><p class="cn">而现在我们看到了这些，你有什么反思？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-29" role="button" tabindex="0"><span class="t">1:29</span><div class="tx"><p class="en">I still have great confidence that Nvidia chips are not being <button class="w" data-v="6" title="divert">diverted</button>,</p><p class="cn">我仍然非常确信，英伟达的芯片没有被转运，</p></div></div>
+<div class="row" id="s-30" role="button" tabindex="0"><span class="t">1:33</span><div class="tx"><p class="en">and the reason for that is we know our customers,</p><p class="cn">原因在于，我们了解自己的客户，</p></div></div>
+<div class="row" id="s-31" role="button" tabindex="0"><span class="t">1:36</span><div class="tx"><p class="en">and we don't sell to customers who divert, or would divert.</p><p class="cn">也不会卖给那些转运芯片、或可能转运芯片的客户。</p></div></div>
+<div class="row" id="s-32" role="button" tabindex="0"><span class="t">1:43</span><div class="tx"><p class="en">What is complicated is — it's difficult for us to track</p><p class="cn">复杂的地方在于，我们很难追踪</p></div></div>
+<div class="row" id="s-33" role="button" tabindex="0"><span class="t">1:50</span><div class="tx"><p class="en">once our chips go into computers,</p><p class="cn">芯片一旦装进了电脑，</p></div></div>
+<div class="row" id="s-34" role="button" tabindex="0"><span class="t">1:52</span><div class="tx"><p class="en">where the computers that contain chips could be diverted. That is hard to track.</p><p class="cn">装着芯片的电脑可能被转去哪里。这很难追踪。</p></div></div>
+<div class="row" id="s-35" role="button" tabindex="0"><span class="t">1:58</span><div class="tx"><p class="en">We've invented technology, now called Fleet Intelligence,</p><p class="cn">我们发明了一项技术，现在叫 Fleet Intelligence，</p></div></div>
+<div class="row" id="s-36" role="button" tabindex="0"><span class="t">2:01</span><div class="tx"><p class="en">that we will install in systems wherever we can, so that we can verify.</p><p class="cn">我们会把它装进尽可能多的系统里，这样我们就能核实。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-37" role="button" tabindex="0"><span class="t">2:05</span><div class="tx"><p class="en">I understand. What you're saying is you're confident that</p><p class="cn">我理解。你的意思是，你确信</p></div></div>
+<div class="row" id="s-38" role="button" tabindex="0"><span class="t">2:07</span><div class="tx"><p class="en">that the customers you're selling your chips to are not diverting them,</p><p class="cn">买你芯片的客户没有在转运，</p></div></div>
+<div class="row" id="s-39" role="button" tabindex="0"><span class="t">2:11</span><div class="tx"><p class="en">but after that, the supply chain is very complicated and you lose track of it.</p><p class="cn">但在那之后，供应链非常复杂，你们就追不到了。</p></div></div>
+<div class="row" id="s-39b" role="button" tabindex="0"><span class="t">2:15</span><div class="tx"><p class="en">I want to follow up —</p><p class="cn">我想接着问——</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-40" role="button" tabindex="0"><span class="t">2:17</span><div class="tx"><p class="en">And in the cases that you've described, we've assigned teams to go study it.</p><p class="cn">在你说的那几个案子里，我们已经派了团队去调查。</p></div></div>
+<div class="row" id="s-41" role="button" tabindex="0"><span class="t">2:20</span><div class="tx"><p class="en">We're going to figure out what happened.</p><p class="cn">我们会查清到底发生了什么。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-42" role="button" tabindex="0"><span class="t">2:22</span><div class="tx"><p class="en">But it is — I don't want to</p><p class="cn">但这件事——我不想</p></div></div>
+<div class="row" id="s-43" role="button" tabindex="0"><span class="t">2:23</span><div class="tx"><p class="en"><button class="w" data-v="7" title="understate">understate</button> how important that is, because that's the one thing we all seem to</p><p class="cn">低估它有多重要，因为这是我们所有人都似乎</p></div></div>
+<div class="row" id="s-44" role="button" tabindex="0"><span class="t">2:27</span><div class="tx"><p class="en">agree on: America needs to have the leading chip.</p><p class="cn">一致同意的一点：美国必须拥有最领先的芯片。</p></div></div>
+<div class="row" id="s-45" role="button" tabindex="0"><span class="t">2:30</span><div class="tx"><p class="en">So the fact that there is a system, an ecosystem, where you have accountability —</p><p class="cn">所以，存在这样一个体系、一个生态——里面有问责，</p></div></div>
+<div class="row" id="s-46" role="button" tabindex="0"><span class="t">2:34</span><div class="tx"><p class="en">at least part of the accountability —</p><p class="cn">至少是部分问责——</p></div></div>
+<div class="row" id="s-47" role="button" tabindex="0"><span class="t">2:36</span><div class="tx"><p class="en">where those chips are getting into the hands of the Chinese, is a deep, significant break.</p><p class="cn">——而芯片却到了中国人手里，这是一个极其重大的破口。</p></div></div>
+<div class="row" id="s-48" role="button" tabindex="0"><span class="t">2:39</span><div class="tx"><p class="en">I mean, when you started with your statement, I never heard you say, 'Boy —</p><p class="cn">我是说，你开场陈述的时候，我从没听你说过一句：『天哪，</p></div></div>
+<div class="row" id="s-49" role="button" tabindex="0"><span class="t">2:43</span><div class="tx"><p class="en">if these things being reported are really happening, this is damaging, this is devastating.'</p><p class="cn">如果报道的这些事是真的，那这是有害的，这是灾难性的。』</p></div></div>
+<div class="row" id="s-50" role="button" tabindex="0"><span class="t">2:48</span><div class="tx"><p class="en">You're not starting with it.</p><p class="cn">可你开场，并没有这么说。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row q" id="s-51" role="button" tabindex="0"><span class="t">2:49</span><div class="tx"><p class="en">Smuggling is unacceptable.</p><p class="cn">走私是不可接受的。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-52" role="button" tabindex="0"><span class="t">2:50</span><div class="tx"><p class="en">Well, yes, but I know the smuggling is unacceptable,</p><p class="cn">对，我知道走私不可接受，</p></div></div>
+<div class="row" id="s-53" role="button" tabindex="0"><span class="t">2:53</span><div class="tx"><p class="en">but in the hands of our <button class="w" data-v="8" title="adversary">adversaries</button> — unacceptable — which is what appears to be happening,</p><p class="cn">但落到我们对手的手里——那不可接受——而这似乎正在发生，</p></div></div>
+</section>
+<section class="chap" id="c2"><h2><span class="k">2/3</span>第二问 · 新加坡营收</h2>
+<div class="qcard">新加坡营收两年<br>从 20 亿涨到 230 亿。<br>客户是谁?<br>有没有查过是不是实体清单上的公司?</div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-54" role="button" tabindex="0"><span class="t">3:00</span><div class="tx"><p class="en">And I want to go to my colleague['s point] on Singapore, because it's related to this.</p><p class="cn">我想转到我同事提过的新加坡问题，因为这和它有关。</p></div></div>
+<div class="row" id="s-55" role="button" tabindex="0"><span class="t">3:04</span><div class="tx"><p class="en">I looked at your financial reports.</p><p class="cn">我看了你们的财报。</p></div></div>
+<div class="row" id="s-56" role="button" tabindex="0"><span class="t">3:05</span><div class="tx"><p class="en">Your revenue grew from 2 billion to 23 billion in two years, in Singapore.</p><p class="cn">两年之间，你们在新加坡的营收从 20 亿涨到了 230 亿。</p></div></div>
+<div class="row" id="s-57" role="button" tabindex="0"><span class="t">3:10</span><div class="tx"><p class="en">That was like twice as fast as your company was growing.</p><p class="cn">这差不多是你们公司整体增速的两倍。</p></div></div>
+<div class="row" id="s-58" role="button" tabindex="0"><span class="t">3:13</span><div class="tx"><p class="en">You changed your reporting. I don't want to focus on the reporting, but man, I mean —</p><p class="cn">你们还改了披露口径。我不想纠结披露口径，可是，天哪——</p></div></div>
+<div class="row" id="s-60" role="button" tabindex="0"><span class="t">3:17</span><div class="tx"><p class="en">I've been a CEO.</p><p class="cn">我自己当过 CEO。</p></div></div>
+<div class="row" id="s-61" role="button" tabindex="0"><span class="t">3:18</span><div class="tx"><p class="en">though not of anything as significant as you.</p><p class="cn">虽然没管过像你这么大的公司。</p></div></div>
+<div class="row" id="s-62" role="button" tabindex="0"><span class="t">3:20</span><div class="tx"><p class="en">I know it's hard to keep track of everything,</p><p class="cn">我知道要盯住每一件事很难，</p></div></div>
+<div class="row" id="s-63" role="button" tabindex="0"><span class="t">3:22</span><div class="tx"><p class="en">but I can't imagine that didn't draw your attention.</p><p class="cn">但我没法想象这没引起你的注意。</p></div></div>
+<div class="row" id="s-64" role="button" tabindex="0"><span class="t">3:25</span><div class="tx"><p class="en">Who were those customers? What is happening?</p><p class="cn">那些客户是谁？到底是怎么回事？</p></div></div>
+<div class="row" id="s-65" role="button" tabindex="0"><span class="t">3:28</span><div class="tx"><p class="en">And we know now a good bit of that was remote access.</p><p class="cn">而且我们现在知道，其中很大一部分是远程访问。</p></div></div>
+<div class="row" id="s-66" role="button" tabindex="0"><span class="t">3:31</span><div class="tx"><p class="en">And you made the point that the new rule <button class="w" data-v="9" title="impose">imposes</button> a responsibility.</p><p class="cn">你说过，新规施加了一项责任。</p></div></div>
+<div class="row" id="s-67" role="button" tabindex="0"><span class="t">3:36</span><div class="tx"><p class="en">The old rule had a responsibility for you to do <button class="w" data-v="10" title="due care">due care</button> and customer diligence</p><p class="cn">旧规同样给你们规定了责任：要尽到应尽的注意、做客户尽职调查，</p></div></div>
+<div class="row" id="s-68" role="button" tabindex="0"><span class="t">3:42</span><div class="tx"><p class="en">to make sure those chips weren't being accessed remotely</p><p class="cn">确保那些芯片没有被远程访问——</p></div></div>
+<div class="row" id="s-69" role="button" tabindex="0"><span class="t">3:47</span><div class="tx"><p class="en">by customers that were on the <button class="w" data-v="11" title="entity list">entity list</button>.</p><p class="cn">被实体清单上的客户。</p></div></div>
+<div class="row" id="s-70" role="button" tabindex="0"><span class="t">3:48</span><div class="tx"><p class="en">And it now appears that they were.</p><p class="cn">而现在看来，它们就是。</p></div></div>
+<div class="row" id="s-71" role="button" tabindex="0"><span class="t">3:49</span><div class="tx"><p class="en">So — what are your thoughts</p><p class="cn">那么，你怎么看</p></div></div>
+<div class="row" id="s-72" role="button" tabindex="0"><span class="t">3:52</span><div class="tx"><p class="en">on Singapore as really a gateway</p><p class="cn">把新加坡真的当作一道门户，</p></div></div>
+<div class="row" id="s-73" role="button" tabindex="0"><span class="t">3:55</span><div class="tx"><p class="en">to getting access to Nvidia's chips that we don't want those entities to have?</p><p class="cn">让人得以拿到英伟达的芯片——而我们并不想让它落到那些实体手里？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-74" role="button" tabindex="0"><span class="t">4:01</span><div class="tx"><p class="en">I don't believe that.</p><p class="cn">我不这么认为。</p></div></div>
+<div class="row" id="s-75" role="button" tabindex="0"><span class="t">4:02</span><div class="tx"><p class="en">I don't believe that we know of companies on the entity list</p><p class="cn">我不认为我们知道有哪些实体清单上的公司，</p></div></div>
+<div class="row" id="s-76" role="button" tabindex="0"><span class="t">4:09</span><div class="tx"><p class="en">that are using our customers' services.</p><p class="cn">在用我们客户的服务。</p></div></div>
+<div class="row" id="s-77" role="button" tabindex="0"><span class="t">4:13</span><div class="tx"><p class="en">And I believe that if we were made aware of that, we would not allow it.</p><p class="cn">而且我相信，如果我们知道有这种事，我们不会允许。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-78" role="button" tabindex="0"><span class="t">4:18</span><div class="tx"><p class="en">So you're saying that you don't — and you have confidence based on —</p><p class="cn">所以你是说，你并不认为——你有信心，是基于——</p></div></div>
+<div class="row" id="s-79" role="button" tabindex="0"><span class="t">4:22</span><div class="tx"><p class="en">I don't mean 'perfect' — I'm not trying to <button class="w" data-v="12" title="play gotcha">play gotcha</button> —</p><p class="cn">我不是要求『完美』——我不是在刁难你——</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row itj" id="s-79x" role="button" tabindex="0"><span class="t">4:22</span><div class="tx"><p class="en">I don't believe so.</p><p class="cn">黄仁勋（插话）：我不这么认为。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-80" role="button" tabindex="0"><span class="t">4:25</span><div class="tx"><p class="en">but you believe you have a set of compliance, restrictions and controls in place</p><p class="cn">但你相信你们有一整套合规、限制和管控措施，</p></div></div>
+<div class="row" id="s-81" role="button" tabindex="0"><span class="t">4:30</span><div class="tx"><p class="en">for the customers getting access to the cloud</p><p class="cn">针对那些得以使用云服务的客户，</p></div></div>
+<div class="row" id="s-82" role="button" tabindex="0"><span class="t">4:35</span><div class="tx"><p class="en">in Singapore or Malaysia, that are Chinese entities —</p><p class="cn">在新加坡或马来西亚、属于中国实体的客户——</p></div></div>
+<div class="row" id="s-83" role="button" tabindex="0"><span class="t">4:39</span><div class="tx"><p class="en">do you have a system to ensure</p><p class="cn">你有没有一套系统，能确保</p></div></div>
+<div class="row" id="s-84" role="button" tabindex="0"><span class="t">4:40</span><div class="tx"><p class="en">that you're confident those aren't entities on the entity list</p><p class="cn">让你确信他们不是实体清单上的实体——</p></div></div>
+<div class="row" id="s-85" role="button" tabindex="0"><span class="t">4:46</span><div class="tx"><p class="en">that would compromise our national security?</p><p class="cn">——那些会危害我们国家安全的实体？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-86" role="button" tabindex="0"><span class="t">4:48</span><div class="tx"><p class="en">No, sir, that's not what I said.</p><p class="cn">不是的，先生，我不是这个意思。</p></div></div>
+<div class="row" id="s-87" role="button" tabindex="0"><span class="t">4:50</span><div class="tx"><p class="en">Knowing the end users is a very complicated problem.</p><p class="cn">了解终端用户，是一个非常复杂的问题。</p></div></div>
+<div class="row q" id="s-88" role="button" tabindex="0"><span class="t">4:54</span><div class="tx"><p class="en">We don't have a system that enables that to happen.</p><p class="cn">我们没有那么一套系统。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-89" role="button" tabindex="0"><span class="t">4:57</span><div class="tx"><p class="en">But you do have a requirement, and I've not heard any evidence of it —</p><p class="cn">但你们是有这项责任的，而我没看到任何证据——</p></div></div>
+<div class="row" id="s-90" role="button" tabindex="0"><span class="t">5:00</span><div class="tx"><p class="en">of due care, to ensure that your customers don't have customers that are on the entity list.</p><p class="cn">证明你们尽了应尽的注意，确保客户的客户，不在实体清单上。</p></div></div>
+<div class="row" id="s-91" role="button" tabindex="0"><span class="t">5:05</span><div class="tx"><p class="en">I'm not calling for perfection.</p><p class="cn">我并不是要求完美。</p></div></div>
+<div class="row" id="s-92" role="button" tabindex="0"><span class="t">5:06</span><div class="tx"><p class="en">You do have that responsibility, even before the new rule went into place.</p><p class="cn">你是有这个责任的，哪怕是在新规生效之前。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-93" role="button" tabindex="0"><span class="t">5:10</span><div class="tx"><p class="en">That's correct. And for example, Alibaba is not on the entity list.</p><p class="cn">没错。比如阿里巴巴，就不在实体清单上。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-94" role="button" tabindex="0"><span class="t">5:13</span><div class="tx"><p class="en">I know. But do you think that was good?</p><p class="cn">我知道。但你觉得那样做对吗？</p></div></div>
+<div class="row" id="s-95" role="button" tabindex="0"><span class="t">5:16</span><div class="tx"><p class="en">In other words, do you think you had systems that, now with the benefit of all the data,</p><p class="cn">换句话说，你是不是觉得，你当时有那套体系——现在回头看全部数据——</p></div></div>
+<div class="row" id="s-96" role="button" tabindex="0"><span class="t">5:20</span><div class="tx"><p class="en">you're saying, 'Hey, we're in a good spot'?</p><p class="cn">能让你说一句『我们现在做得挺好』？</p></div></div>
+<div class="row" id="s-97" role="button" tabindex="0"><span class="t">5:21</span><div class="tx"><p class="en">Or do you think this shows that your confidence was <button class="w" data-v="18" title="way">way overstated</button>,</p><p class="cn">还是说，这说明你的信心被严重高估了，</p></div></div>
+<div class="row" id="s-98" role="button" tabindex="0"><span class="t">5:26</span><div class="tx"><p class="en">because we now see there's lots of holes in the system that you're part of?</p><p class="cn">因为我们现在看到，你所在的这套体系到处是漏洞？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-99" role="button" tabindex="0"><span class="t">5:32</span><div class="tx"><p class="en">I believe knowing our customers,</p><p class="cn">我相信，了解我们自己的客户，</p></div></div>
+<div class="row" id="s-100" role="button" tabindex="0"><span class="t">5:34</span><div class="tx"><p class="en">for a chip company, is something we can do very well.</p><p class="cn">对一家芯片公司来说，是我们能做到位的。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-100b" role="button" tabindex="0"><span class="t">5:38</span><div class="tx"><p class="en">I'm sorry — I'm going to cut you off.</p><p class="cn">麦考密克：抱歉，我要打断你。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-101" role="button" tabindex="0"><span class="t">5:39</span><div class="tx"><p class="en">Knowing our customers' customers' customers is harder to do.</p><p class="cn">但要了解客户的客户的客户，就难了。</p></div></div>
+<div class="row" id="s-102" role="button" tabindex="0"><span class="t">5:43</span><div class="tx"><p class="en">And then, finally, in the case of…</p><p class="cn">然后，最后，再说到……的案子——</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row q" id="s-103" role="button" tabindex="0"><span class="t">5:45</span><div class="tx"><p class="en">Were you even trying?</p><p class="cn">你到底有没有认真去做过？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-104" role="button" tabindex="0"><span class="t">5:47</span><div class="tx"><p class="en">In the case of Alibaba? I don't —</p><p class="cn">在阿里巴巴的案子里？我不——</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-105" role="button" tabindex="0"><span class="t">5:49</span><div class="tx"><p class="en">No, I'm not — about Alibaba. Were you trying?</p><p class="cn">不，我不是在说阿里巴巴。你有没有努力过？</p></div></div>
+<div class="row" id="s-106" role="button" tabindex="0"><span class="t">5:51</span><div class="tx"><p class="en">Did you, as the CEO, wake up,</p><p class="cn">你作为 CEO 早上醒来时，</p></div></div>
+<div class="row" id="s-107" role="button" tabindex="0"><span class="t">5:54</span><div class="tx"><p class="en">and did your senior team wake up with the idea that the customers of our customers</p><p class="cn">你的高管团队早上醒来时，有没有意识到：客户的客户，</p></div></div>
+<div class="row" id="s-108" role="button" tabindex="0"><span class="t">5:57</span><div class="tx"><p class="en">are an important responsibility? It's imperfect, but an important responsibility.</p><p class="cn">是一份重要的责任？它不完美，但它是一份重要的责任。</p></div></div>
+<div class="row" id="s-109" role="button" tabindex="0"><span class="t">6:01</span><div class="tx"><p class="en">And I'd just like a yes or no, because I want to move to my last question very quickly, if I may.</p><p class="cn">我只要你答是或否，因为我想尽快问到最后一个问题，可以吗。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-110" role="button" tabindex="0"><span class="t">6:05</span><div class="tx"><p class="en">I believe we are aware of our customers' customers' customers.</p><p class="cn">我相信，我们了解我们客户的客户的客户。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-111" role="button" tabindex="0"><span class="t">6:09</span><div class="tx"><p class="en">Okay. Well, I don't think the evidence is supporting that, sir.</p><p class="cn">好。但我不认为证据支持这一点，先生。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-112" role="button" tabindex="0"><span class="t">6:15</span><div class="tx"><p class="en">I do believe we know.</p><p class="cn">我确实相信我们了解。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-113" role="button" tabindex="0"><span class="t">6:16</span><div class="tx"><p class="en">I'm worried that the guy who six months ago was overly confident about the Blackwell chips</p><p class="cn">我担心的是，那个六个月前对 Blackwell 芯片过度自信的人，</p></div></div>
+<div class="row" id="s-114" role="button" tabindex="0"><span class="t">6:21</span><div class="tx"><p class="en">is overly confident about your statements. I'm going to ask my last question.</p><p class="cn">现在对自己的说法又过度自信。我问最后一个问题。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-115" role="button" tabindex="0"><span class="t">6:24</span><div class="tx"><p class="en">There are two things that we have to do.</p><p class="cn">有两件事是我们必须做的。</p></div></div>
+</section>
+<section class="chap" id="c3"><h2><span class="k">3/3</span>第三问 · Alice Wong 求职</h2>
+<div class="qcard">Alice Wong 曾到英伟达求职,<br>总法律顾问经手。<br>你知情吗?是在你们那段关系<br>之前、之中,还是之后?</div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-116a" role="button" tabindex="0"><span class="t">6:28</span><div class="tx"><p class="en">Last question — excuse me — last question.</p><p class="cn">最后一问。抱歉打断——最后一问。</p></div></div>
+<div class="row" id="s-116" role="button" tabindex="0"><span class="t">6:30</span><div class="tx"><p class="en">In the House hearing transcripts, I don't know if this is exactly accurate,</p><p class="cn">在众议院的听证记录里，我不确定是否完全准确——</p></div></div>
+<div class="row" id="s-117" role="button" tabindex="0"><span class="t">6:34</span><div class="tx"><p class="en">but it appears that Alice Wong came to Nvidia</p><p class="cn">但记录显示，Alice Wong 曾到英伟达</p></div></div>
+<div class="row" id="s-118" role="button" tabindex="0"><span class="t">6:38</span><div class="tx"><p class="en">and asked about employment — that your general counsel was involved in.</p><p class="cn">求职——而你的总法律顾问参与了此事。</p></div></div>
+<div class="row" id="s-119" role="button" tabindex="0"><span class="t">6:44</span><div class="tx"><p class="en">I don't know if you were involved in it. Is that true?</p><p class="cn">我不知道你是否参与过。是这么回事吗？</p></div></div>
+<div class="row" id="s-120" role="button" tabindex="0"><span class="t">6:46</span><div class="tx"><p class="en">Did she come seeking employment at Nvidia?</p><p class="cn">她是不是到英伟达来求过职？</p></div></div>
+<div class="row" id="s-121" role="button" tabindex="0"><span class="t">6:48</span><div class="tx"><p class="en">And if so, were you aware of it? Was that before, after, or during your relationship?</p><p class="cn">如果是，你当时知情吗？那是在你们那段关系之前、之后，还是期间？</p></div></div>
+<div class="row" id="s-122" role="button" tabindex="0"><span class="t">6:54</span><div class="tx"><p class="en">Can you <button class="w" data-v="13" title="shed light on">shed some light on</button> that for our committee?</p><p class="cn">你能就此给本委员会一个说明吗？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-123" role="button" tabindex="0"><span class="t">6:56</span><div class="tx"><p class="en">It was after. In fact, I told Tim Teter about that.</p><p class="cn">是之后。事实上，这件事我告诉了 Tim Teter。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-124" role="button" tabindex="0"><span class="t">6:59</span><div class="tx"><p class="en">I see.</p><p class="cn">我明白了。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-125" role="button" tabindex="0"><span class="t">7:00</span><div class="tx"><p class="en">Alice — the last time I saw Alice, she had resigned from MegaSpeed</p><p class="cn">Alice——我最后一次见到她时，她已经从 MegaSpeed 离职，</p></div></div>
+<div class="row" id="s-126" role="button" tabindex="0"><span class="t">7:06</span><div class="tx"><p class="en">and was thinking about what else to do. She asked my team to host a meeting</p><p class="cn">在想接下来做什么。她请我的团队安排一次会议，</p></div></div>
+<div class="row" id="s-127" role="button" tabindex="0"><span class="t">7:13</span><div class="tx"><p class="en">where she could talk about the type of things she's interested in.</p><p class="cn">谈谈她感兴趣的方向。</p></div></div>
+<div class="row" id="s-128" role="button" tabindex="0"><span class="t">7:17</span><div class="tx"><p class="en">She was interested in maybe investing in companies, going back to being an investment banker.</p><p class="cn">她当时想做些投资、回去当投资银行家，</p></div></div>
+<div class="row" id="s-129" role="button" tabindex="0"><span class="t">7:21</span><div class="tx"><p class="en">And she thought that Nvidia's position in China really needed to be enhanced,</p><p class="cn">而且她认为，英伟达在中国的地位确实需要加强，</p></div></div>
+<div class="row" id="s-130" role="button" tabindex="0"><span class="t">7:25</span><div class="tx"><p class="en">because we were always thinking about commerce, and she thought that we do — we do many things…</p><p class="cn">因为我们一直在考虑商业方面，而她认为，我们要做很多事……</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-131" role="button" tabindex="0"><span class="t">7:32</span><div class="tx"><p class="en">You — as the CEO, did you think that there was potential wisdom in hiring</p><p class="cn">你——作为 CEO，你当时是否觉得，这样做可能有其道理——</p></div></div>
+<div class="row q" id="s-132" role="button" tabindex="0"><span class="t">7:37</span><div class="tx"><p class="en">the woman that had been your customer that you <button class="w" data-v="17" title="have an affair with">had an affair with</button></p><p class="cn">这位女士曾是你的客户，也跟你有过私生活纠葛。</p></div></div>
+<div class="row" id="s-133" role="button" tabindex="0"><span class="t">7:41</span><div class="tx"><p class="en">into the company? Did you actually think that was a <button class="w" data-v="14" title="viable">viable</button> possibility?</p><p class="cn">把她招进公司？你真的觉得，这是个可行的选择吗？</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-134" role="button" tabindex="0"><span class="t">7:46</span><div class="tx"><p class="en">We — our relationship had already ended by then.</p><p class="cn">我们……我们那时候，关系已经结束了。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-135" role="button" tabindex="0"><span class="t">7:48</span><div class="tx"><p class="en">Well, <button class="w" data-v="15" title="notwithstanding">notwithstanding</button> the termination of the relationship,</p><p class="cn">就算知道那段关系已经结束，</p></div></div>
+<div class="row" id="s-136" role="button" tabindex="0"><span class="t">7:51</span><div class="tx"><p class="en">that seems like a bit of a <button class="w" data-v="16" title="conflict of interest">conflict of interest</button>.</p><p class="cn">这看起来还是有点利益冲突。</p></div></div>
+<div class="spk" style="--sc:#0a7a86;--scd:#40D8E0"><i></i>黄仁勋</div>
+<div class="row" id="s-137" role="button" tabindex="0"><span class="t">7:54</span><div class="tx"><p class="en">Nonetheless, she had some good ideas, and I simply made it available to the rest of the team.</p><p class="cn">不过，她确实有些好想法，我只是把她介绍给了团队。</p></div></div>
+<div class="row" id="s-138" role="button" tabindex="0"><span class="t">8:00</span><div class="tx"><p class="en">We decided not to.</p><p class="cn">我们最后决定不招。</p></div></div>
+<div class="spk" style="--sc:#d3353a;--scd:#FF5A5A"><i></i>麦考密克</div>
+<div class="row" id="s-139" role="button" tabindex="0"><span class="t">8:01</span><div class="tx"><p class="en">Thank you.</p><p class="cn">谢谢。</p></div></div>
+</section>
+<footer class="foot">字幕和成片里烧的是同一份(来自 字幕.md)。生词来自项目文件夹里的 词汇.md。<br>时长 8:03,对应原片 2:54:51 – 3:02:42</footer>
+</main>
+<audio id="a" src="2_54_51_to_3_02_42.m4a" preload="metadata"></audio>
+<div class="bar" id="bar"><div class="track" id="track"><i></i><b id="prog"></b></div><div class="in"><button class="pp" id="play" aria-label="播放"></button><button class="now" id="now" aria-label="回到正在播放的那句">…I'm delighted to consider it.</button><button class="bb" id="rate">1×</button><button class="bb" id="loop">循环</button></div></div>
+<div class="mask" id="mask"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="vl" id="vl"><button class="x" id="vx" aria-label="关闭">✕</button><video id="v" src="%E8%A7%86%E9%A2%91/2_54_51_to_3_02_42_%E6%88%90%E7%89%87.mp4" preload="none" playsinline></video></div>
+<script type="application/json" id="d">{"media":"2_54_51_to_3_02_42.m4a","video":"%E8%A7%86%E9%A2%91/2_54_51_to_3_02_42_%E6%88%90%E7%89%87.mp4","dur":483.5,"cards":[[0.0,3.0],[25.8,28.8],[177.283,180.283],[385.4,388.4]],"cues":[[3.0,4.015],[4.035,5.975],[5.995,9.48],[9.5,12.61],[12.63,14.56],[14.58,15.975],[15.995,18.3],[18.32,19.695],[19.715,23.475],[23.495,25.8],[29.06,30.395],[30.415,33.87],[33.89,37.16],[37.18,42.075],[42.095,44.415],[44.435,46.07],[46.09,51.52],[51.54,54.58],[54.6,56.255],[56.275,60.05],[60.07,61.5],[61.52,65.19],[65.21,67.885],[67.905,71.9],[73.41,75.395],[75.415,80.04],[80.06,82.25],[82.27,87.16],[89.045,93.545],[93.565,96.845],[96.865,102.96],[103.53,108.53],[110.34,112.34],[112.36,118.62],[118.71,121.295],[121.315,125.935],[125.955,127.85],[127.87,131.575],[131.595,135.34],[135.63,137.025],[137.045,140.455],[140.475,142.035],[142.055,143.795],[143.815,147.895],[147.915,150.195],[150.215,154.75],[154.98,156.225],[156.245,159.955],[159.975,163.355],[163.375,168.31],[168.33,169.395],[169.415,170.645],[170.665,173.345],[173.365,177.283],[180.435,184.0],[184.49,185.96],[185.98,190.775],[190.795,193.46],[193.48,197.26],[197.28,198.63],[198.785,200.485],[200.505,202.04],[202.06,205.245],[205.265,208.11],[208.13,211.75],[211.85,216.665],[216.685,222.915],[222.935,226.82],[227.16,228.815],[228.835,229.945],[229.965,232.415],[232.435,235.825],[235.845,240.58],[241.08,242.58],[242.6,249.575],[249.595,253.625],[253.645,258.62],[258.75,262.31],[262.33,265.33],[262.995,265.33],[265.515,270.17],[270.19,275.175],[275.195,279.135],[279.155,280.975],[280.995,286.035],[286.055,288.29],[288.31,290.14],[290.35,294.3],[294.32,297.085],[297.105,300.28],[300.3,305.15],[305.17,306.69],[306.71,310.24],[310.26,313.935],[313.955,316.215],[316.235,320.155],[320.175,321.72],[321.74,326.835],[326.855,330.97],[332.6,334.695],[334.715,338.35],[338.37,339.815],[339.835,343.85],[343.87,345.935],[345.955,347.24],[347.62,349.805],[349.825,351.345],[351.365,353.98],[354.0,357.655],[357.675,361.21],[361.23,365.545],[365.565,369.28],[369.46,373.86],[375.06,376.345],[376.365,381.415],[381.435,384.375],[384.395,385.4],[388.42,390.5],[390.615,394.53],[394.55,398.82],[398.84,404.205],[404.225,406.235],[406.255,408.845],[408.865,414.02],[414.04,416.14],[416.16,419.9],[419.92,420.69],[420.71,426.225],[426.245,433.365],[433.385,437.305],[437.325,441.6],[441.62,445.855],[445.875,452.185],[452.205,457.895],[457.915,461.855],[461.875,465.79],[466.56,468.94],[468.96,471.815],[471.835,474.65],[474.715,480.615],[480.635,481.71],[481.73,483.0]],"order":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141],"vocab":[{"t":"the floor is yours","ipa":"/ðə flɔːr ɪz jʊrz/","pos":"口语","d":"请发言；轮到你了（会议、议会里把发言权交给对方）","ed":"said when it is now somebody's turn to speak","i":4},{"t":"lightning round","ipa":"/ˈlaɪtnɪŋ raʊnd/","pos":"n.","d":"快问快答环节","ed":"a part of a game or show in which questions are asked and answered quickly","i":9},{"t":"be dismissive of","ipa":"/dɪsˈmɪsɪv/","pos":"短语","d":"对…不以为然、不屑一顾","ed":"showing that you do not think somebody/something is worth considering","i":12},{"t":"assurance","ipa":"/əˈʃʊrəns/","pos":"n.","d":"保证；承诺","ed":"a promise that something will happen or is true","i":13},{"t":"allege","ipa":"/əˈledʒ/","pos":"v.","d":"（未经证实地）声称；指控","ed":"to say that somebody has done something wrong or illegal without proving it","i":21},{"t":"epiphany","ipa":"/ɪˈpɪfəni/","pos":"n.","d":"顿悟；突然看清真相的时刻","ed":"a moment when you suddenly understand or become aware of something important","i":25},{"t":"divert","ipa":"/dɪˈvɜːrt/","pos":"v.","d":"使转向；转运、转卖（到不该去的地方）","ed":"to make goods go to a different place or use than the one intended","i":28},{"t":"understate","ipa":"/ˌʌndərˈsteɪt/","pos":"v.","d":"轻描淡写；把…说轻了","ed":"to make something seem smaller or less important than it really is","i":43},{"t":"adversary","ipa":"/ˈædvərseri/","pos":"n.","d":"对手；敌手","ed":"a person or a group that opposes you","i":53},{"t":"impose","ipa":"/ɪmˈpoʊz/","pos":"v.","d":"把（责任、限制）加在…身上","ed":"to officially force a rule, tax or duty on somebody/something","i":65},{"t":"due care","ipa":"/duː ker/","pos":"n.","d":"应尽的注意；应尽的责任（法律用语，意思接近 due diligence「尽职调查」）","ed":"the care that a reasonable person is expected to take in a particular situation","i":66},{"t":"entity list","ipa":"/ˈentəti lɪst/","pos":"n.","d":"实体清单（美国出口管制的黑名单）","ed":"the US government list of organizations that American companies are banned from supplying","i":68},{"t":"play gotcha","ipa":"/ˈɡɑːtʃə/","pos":"口语","d":"抓把柄；刁难对方","ed":"to try to make somebody make a mistake so that you can criticize them","i":78},{"t":"shed light on","ipa":"/ʃed laɪt ɑːn/","pos":"短语","d":"说明；讲清楚（某事）","ed":"to make something easier to understand by giving new information about it","i":124},{"t":"viable","ipa":"/ˈvaɪəbl/","pos":"adj.","d":"可行的；能成事的","ed":"able to work; likely to succeed","i":135},{"t":"notwithstanding","ipa":"/ˌnɑːtwɪθˈstændɪŋ/","pos":"prep.","d":"尽管；虽然（正式）","ed":"without being affected by; despite","i":137},{"t":"conflict of interest","ipa":"/ˈkɑːnflɪkt əv ˈɪntrəst/","pos":"n.","d":"利益冲突","ed":"a situation in which your personal interests could affect your official decisions","i":138},{"t":"have an affair with","ipa":"/əˈfer/","pos":"短语","d":"与某人有私情、婚外情","ed":"to have a secret sexual relationship with somebody","i":134},{"t":"way","ipa":"/weɪ/","pos":"adv.","d":"大大；远远（放在形容词、动词前加强语气）","ed":"by a large amount; very much","i":97}],"quotes":[51,88,104,134]}</script>
+<script>
+/* 精听页的脚本。生成.py 把它原样写进每个网页;数据在 <script type="application/json" id="d"> 里。
+   页面上的每一句(.row)按顺序对应 D.cues 的一项 [成片起点, 成片终点](秒)。 */
+(() => {
+  const D = JSON.parse(document.getElementById('d').textContent);
+  const $ = s => document.querySelector(s);
+  const rows = [...document.querySelectorAll('.row')];
+  const a = $('#a'), v = $('#v');
+  const play = $('#play'), now = $('#now'), prog = $('#prog'), track = $('#track');
+  const sheet = $('#sheet'), vl = $('#vl'), chipBox = $('.chips');
+  const has = !!D.media;
+  const st = { rate: 1, loop: false, cn: true, video: false, follow: true, act: -1 };
+  try {                                             // 上次的设置(语速、循环、译文):隐私模式里存不了,无所谓
+    const s = JSON.parse(localStorage.getItem('jt') || 'null');
+    if (s) for (const k of ['rate', 'loop', 'cn']) if (k in s) st[k] = s[k];
+  } catch (e) { /* 存不了就用默认的 */ }
+  const save = () => { try { localStorage.setItem('jt', JSON.stringify({ rate: st.rate, loop: st.loop, cn: st.cn })); } catch (e) { /* 同上 */ } };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cur = () => (st.video ? v : a);             // 现在出声的是谁:平时是音频,「看视频」打开时是视频
+
+  // ---- 播放 ----
+  let pending = -1;                                 // 声音还没加载完就点了某一句:先记下来,加载好再跳过去
+  const seek = (t, playIt) => {
+    if (!has) return;
+    const m = cur();
+    if (m.readyState < 1) pending = t; else m.currentTime = t;
+    if (playIt) m.play().catch(() => {});
+  };
+  const syncBtn = () => play.classList.toggle('on', has && !cur().paused);
+  [a, v].forEach(m => {
+    m.addEventListener('loadedmetadata', () => { if (pending >= 0) { m.currentTime = pending; pending = -1; } });
+    m.addEventListener('play', () => { m.playbackRate = st.rate; syncBtn(); });
+    m.addEventListener('pause', syncBtn);
+    m.addEventListener('ended', syncBtn);
+    m.addEventListener('seeked', () => setActive(cueAt(m.currentTime), true));
+  });
+  const cueAt = t => {                              // 成片 t 秒这一刻在说哪一句:已经开口的句子里,开口最晚的那句
+    let lo = 0, hi = D.order.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (D.cues[D.order[m]][0] <= t + 1e-3) lo = m + 1; else hi = m; }
+    return lo ? D.order[lo - 1] : -1;
+  };
+  const setActive = (i, scroll) => {
+    if (i !== st.act) {
+      if (rows[st.act]) rows[st.act].classList.remove('on');
+      st.act = i;
+      if (rows[i]) rows[i].classList.add('on');
+    }
+    if (!rows[i]) return;
+    now.textContent = rows[i].querySelector('.en').textContent;
+    if (scroll && st.follow) rows[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  const setFollow = on => { st.follow = on; document.body.classList.toggle('nofollow', !on); };
+  ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => setFollow(false), { passive: true }));   // 自己一划,就不再跟着滚动
+  const go = (i, playIt) => { setFollow(true); setActive(i, false); seek(D.cues[i][0], playIt); };
+
+  const step = () => {
+    const m = cur(), t = m.currentTime || 0;
+    if (has && !m.paused) {
+      const card = D.cards.find(w => t >= w[0] && t < w[1] - 0.01);
+      if (card) m.currentTime = card[1];            // 片头卡、问题卡的停顿(画面定住、没声音)直接跳过去
+      else if (st.loop && st.act >= 0 && t >= D.cues[st.act][1] - 0.06) m.currentTime = D.cues[st.act][0];   // 单句循环
+      const i = cueAt(m.currentTime);
+      if (i !== st.act) setActive(i, true);
+    }
+    prog.style.width = (D.dur ? Math.min(t / D.dur, 1) * 100 : 0) + '%';
+  };
+  const frame = () => { step(); requestAnimationFrame(frame); };   // 页面在眼前:每一帧走一遍,高亮、进度条是顺的
+  setInterval(step, 40);                                            // 页面不在前台(切到别的应用、锁屏)动画帧会停,定时器不会:单句循环靠它
+  [a, v].forEach(m => m.addEventListener('timeupdate', step));
+
+  // ---- 按钮 ----
+  const RATES = [1, 1.25, 1.5, 0.75];
+  const setRate = r => { st.rate = r; a.playbackRate = r; v.playbackRate = r; rateB.textContent = r + '×'; save(); };
+  const setCN = on => { st.cn = on; document.body.classList.toggle('nocn', !on); cnB.classList.toggle('on', on); save(); };
+  const rateB = $('#rate'), loopB = $('#loop'), cnB = $('#cn');
+  play.addEventListener('click', () => { const m = cur(); if (m.paused) m.play().catch(() => {}); else m.pause(); });
+  rateB.addEventListener('click', () => setRate(RATES[(RATES.indexOf(st.rate) + 1) % RATES.length]));
+  loopB.addEventListener('click', () => { st.loop = !st.loop; loopB.classList.toggle('on', st.loop); save(); });
+  cnB.addEventListener('click', () => setCN(!st.cn));
+  now.addEventListener('click', () => { setFollow(true); if (rows[st.act]) rows[st.act].scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  track.addEventListener('click', e => {                                           // 点进度条:跳到那个位置
+    const r = track.getBoundingClientRect();
+    seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * D.dur, false);
+  });
+  $('#start').addEventListener('click', () => go(0, true));
+  const openVideo = () => { const t = cur().currentTime, on = !cur().paused; a.pause(); st.video = true; seek(t, on); vl.classList.add('on'); };
+  const closeVideo = () => { const t = v.currentTime, on = !v.paused; v.pause(); st.video = false; seek(t, on); vl.classList.remove('on'); };
+  $('#watch').addEventListener('click', openVideo);
+  $('#vx').addEventListener('click', closeVideo);
+
+  // ---- 逐句:点一句听一句;点蓝色生词看释义 ----
+  rows.forEach((r, i) => {
+    r.addEventListener('click', e => { if (!e.target.closest('.w')) go(i, true); });
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i, true); } });
+  });
+
+  // ---- 底部面板 ----
+  const plain = h => h.replace(/<button class="w"[^>]*>/g, '<b class="w">').replace(/<\/button>/g, '</b>');
+  const enOf = i => plain(rows[i].querySelector('.en').innerHTML);
+  const cnOf = i => esc(rows[i].querySelector('.cn').textContent);
+  const vocabCard = w => `<div class="vc"><div class="vh"><b>${esc(w.t)}</b>${w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ''}` +
+    `${w.pos ? `<span class="pos">${esc(w.pos)}</span>` : ''}</div><div class="def">${esc(w.d)}</div>` +
+    `${w.ed ? `<div class="edef">${esc(w.ed)}</div>` : ''}<div class="q" role="button" tabindex="0" data-go="${w.i}">` +
+    `<p class="en"><span class="go">▶</span>${enOf(w.i)}</p><p class="cn">${cnOf(w.i)}</p></div></div>`;
+  const quoteCard = i => `<div class="vc"><p class="qen">${enOf(i)}</p><p class="qcn">${cnOf(i)}</p>` +
+    `<div class="qa"><button class="qab" data-go="${i}">▶ 听这句</button><button class="qab" data-copy="${i}">复制</button></div></div>`;
+  const openSheet = (title, body) => {
+    sheet.innerHTML = `<div class="sh"><b>${esc(title)}</b><button class="x" aria-label="关闭">✕</button></div>${body}`;
+    sheet.scrollTop = 0;
+    document.body.classList.add('sheet-open');
+  };
+  const closeSheet = () => document.body.classList.remove('sheet-open');
+  $('#mask').addEventListener('click', closeSheet);
+  const fallbackCopy = text => {
+    const ta = document.createElement('textarea');                            // 不是 https(比如手机按局域网地址打开)时没有 navigator.clipboard,用老办法
+    ta.value = text; ta.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* 就当没复制成 */ }
+    ta.remove(); return ok;
+  };
+  const copy = async (btn, text) => {
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { /* 被浏览器拦了:下面用老办法再试一次 */ }
+    if (!ok) ok = fallbackCopy(text);
+    const old = btn.textContent;
+    btn.textContent = ok ? '已复制' : '没复制成，请长按句子选择';
+    setTimeout(() => { btn.textContent = old; }, ok ? 1200 : 2200);
+  };
+  sheet.addEventListener('click', e => {
+    if (e.target.closest('.x')) return closeSheet();
+    const g = e.target.closest('[data-go]');
+    if (g) {                                         // 面板里的「听这句」:收起面板,跳到那句、播、滚过去
+      closeSheet();
+      const i = +g.dataset.go;
+      go(i, true);
+      setTimeout(() => rows[i].scrollIntoView({ block: 'center', behavior: 'smooth' }), 280);
+      return;
+    }
+    const c = e.target.closest('[data-copy]');
+    if (c) { const i = +c.dataset.copy; copy(c, `${rows[i].querySelector('.en').textContent}\n${rows[i].querySelector('.cn').textContent}`); }
+  });
+  const vb = $('#vocabBtn'), qb = $('#quoteBtn');
+  if (vb) vb.addEventListener('click', () => openSheet(`生词 · ${D.vocab.length}`, D.vocab.map(vocabCard).join('')));
+  if (qb) qb.addEventListener('click', () => openSheet(`金句 · ${D.quotes.length}`, D.quotes.map(quoteCard).join('')));
+  document.querySelectorAll('.w[data-v]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    openSheet('生词', vocabCard(D.vocab[+b.dataset.v]));
+  }));
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeSheet(); if (vl.classList.contains('on')) closeVideo(); }
+    if (e.key === 'Tab') document.body.classList.add('kb');               // 在用键盘:句子上才画焦点框
+  });
+
+  // ---- 顶栏:滚到哪一章,哪个标签亮 ----
+  const chips = [...document.querySelectorAll('.chip[data-sec]')];
+  const secs = chips.map(c => document.getElementById(c.dataset.sec));
+  let queued = false;
+  const spy = () => {
+    queued = false;
+    let k = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= 96) k = i; });
+    chips.forEach((c, i) => c.classList.toggle('on', i === k));
+    if (k >= 0 && chipBox) {
+      const c = chips[k], l = c.offsetLeft - chipBox.offsetLeft;
+      if (l < chipBox.scrollLeft || l + c.offsetWidth > chipBox.scrollLeft + chipBox.clientWidth)
+        chipBox.scrollTo({ left: l - 12, behavior: 'smooth' });
+    }
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+
+  // ---- 打开页面 ----
+  if (!has) document.body.classList.add('nomedia');
+  const watch = $('#watch');
+  if (watch) fetch(D.video, { method: 'HEAD' }).then(r => { if (!r.ok) watch.remove(); }, () => watch.remove());
+  // ↑「看视频」:这个文件夹里没有视频文件(发布到网上的版本只带了音频;直接双击打开网页也算)就把按钮收起来
+  const h = location.hash.match(/^#s-(.+)$/);      // 链接后面带 #s-编号(如 #s-51):直接定位到那一句;带 #vocab / #quotes:直接打开生词本、金句
+  const i0 = h ? rows.findIndex(r => r.id === 's-' + h[1]) : -1;
+  if (i0 >= 0) {
+    setActive(i0, false);
+    seek(D.cues[i0][0], false);
+    for (const ev of ['load', 'pageshow']) addEventListener(ev, () => rows[i0].scrollIntoView({ block: 'center' }));   // 浏览器自己会把那句顶到最上面,压在顶栏底下:等它滚完再挪到屏幕中间
+    rows[i0].scrollIntoView({ block: 'center' });
+  } else if (location.hash === '#vocab' && vb) vb.click();
+  else if (location.hash === '#quotes' && qb) qb.click();
+  setRate(RATES.includes(st.rate) ? st.rate : 1);
+  setCN(st.cn);
+  loopB.classList.toggle('on', st.loop);
+  syncBtn();
+  spy();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
